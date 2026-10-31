@@ -45,7 +45,7 @@ echo -e "\n* Stopping and unloading services"
 sudo launchctl bootout system "${LAUNCH_DAEMONS_DIR}/${SERVICE_NAME}.plist" 2>/dev/null || true
 
 echo -e "\n* Preparing directories"
-mkdir -p "${CONFIG_DIR}" "${EXEC_DIR}"
+mkdir -p /usr/local/var/log "${CONFIG_DIR}" "${EXEC_DIR}"
 
 echo -e "\n* Installing configuration and scripts"
 cp -f host.* ca.crt config.yaml version node "${CONFIG_DIR}/" 2>/dev/null || {
