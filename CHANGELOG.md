@@ -6,7 +6,11 @@
 
 ### Changed
 
+- Prevent device name conflicts
+
 ### Fixed
+
+- Fixed path in macOS plist
 
 ### Removed
 
