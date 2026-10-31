@@ -6,7 +6,7 @@
     <string>nebula_@@tun_device@@</string>
     <key>ProgramArguments</key>
     <array>
-        <string>/usr/local/bin/nebula</string>
+        <string>/usr/local/lib/nebula/@@tun_device@@/nebula</string>
         <string>-config</string>
         <string>/usr/local/etc/nebula/@@tun_device@@/config.yaml</string>
     </array>
