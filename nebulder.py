@@ -99,13 +99,21 @@ def rule_ip(value):
         return 'Avoid .0 or .255 as last octet'
     return None
 
+
 def rule_tun_device(value):
+    RESERVED_PREFIXES = ('tun', 'tap', 'ppp', 'wg', 'vpn', 'utun', 'ipsec', 'gre', 'sit')
     if not value:
         return 'Required'
     if not re.match(r'^[a-zA-Z0-9_\-]+$', value):
         return 'Only letters, numbers, hyphens, underscores'
     if value.startswith('-') or value.endswith('-'):
         return 'Cannot start or end with hyphen'
+    low = value.lower()
+    for p in RESERVED_PREFIXES:
+        if low == p or (low.startswith(p) and low[len(p):].isdigit()):
+            return f"'{value}' is a generic tunnel/VPN device name - use a distinctive name (e.g. 'nebula1')"
+    if len(value) > 15:  # Linux IFNAMSIZ - 1
+        return 'Max 15 characters (Linux interface name limit)'
     return None
 
 def rule_port(value):
@@ -306,14 +314,26 @@ def process_firewall(firewall_rules):
             res = re.search(r'(\d+)(?:/([a-zA-Z]+))?', rule)
             if not res:
                 continue
+            if hosts == 'any':
+                groups = 'any'
+            elif isinstance(hosts, list):
+                if not hosts:
+                    raise SystemExit(f"Empty group list in firewall rule '{rule}'")
+                groups = hosts
+            else:
+                groups = [hosts]
+            if groups != 'any':
+                for g in groups:
+                    if not isinstance(g, str) or not re.match(r'^[a-zA-Z0-9_\-]+$', g):
+                        raise SystemExit(f"Invalid firewall group {g!r} in rule '{rule}'")
             inbound = {'port': int(res.group(1))}
             inbound['proto'] = res.group(2) if res.group(2) else 'any'
-            if hosts == 'any':
+            if groups == 'any':
                 inbound['host'] = 'any'
-            elif len(hosts) == 1:
-                inbound['group'] = hosts[0]
+            elif len(groups) == 1:
+                inbound['group'] = groups[0]
             else:
-                inbound['groups'] = hosts
+                inbound['groups'] = groups
             processed.append(inbound)
     return processed
 
