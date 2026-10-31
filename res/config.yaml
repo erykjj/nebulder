@@ -24,4 +24,4 @@ firewall:
       host: any
 
 static_map:
-  lookup_timeout: 10s
+  lookup_timeout: 5s
