@@ -6,7 +6,7 @@
 
 ### Changed
 
-- Prevent device name conflicts
+- Prevent tun device name conflicts
 
 ### Fixed
 
