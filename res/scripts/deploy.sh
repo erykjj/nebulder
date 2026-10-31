@@ -44,8 +44,21 @@ fi
 if [[ -d "${CONFIG_DIR}" ]]; then
   echo "* Cleaning up previous settings"
   systemctl stop nebula_@@tun_device@@.service 2>/dev/null || true
-  rm -rf "${CONFIG_DIR}"
-  echo -e "  Previous key/config files removed\n"
+  for _ in 1 2 3 4 5; do
+    systemctl is-active --quiet "${SERVICE_NAME}.service" || break
+    sleep 1
+  done
+  if systemctl is-active --quiet "${SERVICE_NAME}.service" 2>/dev/null; then
+    echo "* ERROR: ${SERVICE_NAME}.service is still active after stop; refusing to continue." >&2
+    exit 1
+  fi
+fi
+
+if command -v ip >/dev/null 2>&1 && ip link show "@@tun_device@@" >/dev/null 2>&1; then
+  echo "* ERROR: interface '@@tun_device@@' exists but ${SERVICE_NAME}.service is not running." >&2
+  echo "  Nebula v1.12.0+ refuses to start with a pre-existing tun device." >&2
+  echo "  Remove it before deploying:  ip link delete @@tun_device@@   (or remove its systemd-networkd .netdev)" >&2
+  exit 1
 fi
 
 echo -e "* Installing nebula binary and scripts to ${EXEC_DIR}"
