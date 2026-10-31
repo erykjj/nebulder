@@ -318,14 +318,16 @@ def process_firewall(firewall_rules):
                 groups = 'any'
             elif isinstance(hosts, list):
                 if not hosts:
-                    raise SystemExit(f"Empty group list in firewall rule '{rule}'")
+                    cprint(f"*** ERROR: empty group list in firewall rule '{rule}'", color='red')
+                    exit(1)
                 groups = hosts
             else:
                 groups = [hosts]
             if groups != 'any':
                 for g in groups:
                     if not isinstance(g, str) or not re.match(r'^[a-zA-Z0-9_\-]+$', g):
-                        raise SystemExit(f"Invalid firewall group {g!r} in rule '{rule}'")
+                        cprint(f"*** ERROR: invalid firewall group {g!r} in rule '{rule}'", color='red')
+                        exit(1)
             inbound = {'port': int(res.group(1))}
             inbound['proto'] = res.group(2) if res.group(2) else 'any'
             if groups == 'any':
