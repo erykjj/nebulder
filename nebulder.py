@@ -27,7 +27,7 @@
 """
 
 APP = 'nebulder'
-VERSION = 'v3.1.0'
+VERSION = 'v3.2.0'
 
 
 import argparse, ipaddress, json, re, secrets, shutil, string, time, yaml
