@@ -6,15 +6,20 @@
 
 ### Changed
 
+### Fixed
+
+### Removed
+
+____
+## [3.2.0] - 2026-10-31
+### Changed
+
 - Prevent tun device name conflicts
 
 ### Fixed
 
 - Fixed path in macOS plist
 
-### Removed
-
-____
 ## [3.1.0] - 2026-10-01
 ### Changed
 
@@ -149,6 +154,7 @@ Initial release
 
 ____
 [Unreleased]: https://github.com/erykjj/nebulder
+[3.2.0]: https://github.com/erykjj/nebulder/releases/tag/v3.2.0
 [3.1.0]: https://github.com/erykjj/nebulder/releases/tag/v3.1.0
 [3.0.0]: https://github.com/erykjj/nebulder/releases/tag/v3.0.0
 [2.3.1]: https://github.com/erykjj/nebulder/releases/tag/v2.3.1
